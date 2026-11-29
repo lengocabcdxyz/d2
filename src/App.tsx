@@ -1,11 +1,11 @@
 import { useD2 } from "./hooks/useD2";
-import {
-  Radio,
-  Space,
-} from "antd";
+//import { Radio, Space } from "antd";
+import { useState } from "react";
+import { RadioGroup, RadioGroupItem } from "./ui/components/options";
 
 function App() {
   const { data, loading, error } = useD2();
+  const [answer, setAnswer] = useState<Record<string, string>>({});
 
   if (loading) {
     return <p>Đang tải dữ liệu...</p>;
@@ -33,15 +33,25 @@ function App() {
 
           <p>Chủ đề: {item.topic}</p>
 
-          <Radio.Group>
-            <Space direction="vertical">
-              {(item.options ?? []).map((option, index) => (
-                <Radio key={index} value={option}>
-                  {option}
-                </Radio>
-              ))}
-            </Space>
-          </Radio.Group>
+          <RadioGroup
+            value={answer[item.id] ?? ""}
+            onValueChange={(value) =>
+              setAnswer((prev) => ({
+                ...prev,
+                [item.id]: value,
+              }))
+            }
+          >
+            {(item.options ?? []).map((option, index) => (
+              <label
+                key={index}
+                className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-accent"
+              >
+                <RadioGroupItem value={option} />
+                <span>{option}</span>
+              </label>
+            ))}
+          </RadioGroup>
         </div>
       ))}
     </div>
