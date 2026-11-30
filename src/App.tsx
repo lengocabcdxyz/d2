@@ -1,11 +1,11 @@
 import { useD2 } from "./hooks/useD2";
-//import { Radio, Space } from "antd";
-import { useState } from "react";
-import { RadioGroup, RadioGroupItem } from "./ui/components/options";
+import QuestionOptions from "./web/components/questions/RadioGroupItem"
+import "katex/dist/katex.min.css";
+import MathContent from "./ui/components/view-formula"
 
 function App() {
   const { data, loading, error } = useD2();
-  const [answer, setAnswer] = useState<Record<string, string>>({});
+  
 
   if (loading) {
     return <p>Đang tải dữ liệu...</p>;
@@ -25,33 +25,27 @@ function App() {
 
           <p>{item.context}</p>
 
-          <p>Đáp án: {item.correct_answer}</p>
+          <div>
+            <strong>Đáp án:</strong>
+            <MathContent content={item.correct_answer ?? ""} />
+          </div>
 
-          <p>Giải thích: {item.explanation}</p>
+          <div>
+            <strong>Giải thích:</strong>
+            <MathContent content={item.explanation ?? ""} />
+          </div>
 
-          <p>Công thức: {item.formula}</p>
+          <div>
+            <strong>Công thức:</strong>
+            <MathContent content={item.formula ?? ""} />
+          </div>
 
           <p>Chủ đề: {item.topic}</p>
 
-          <RadioGroup
-            value={answer[item.id] ?? ""}
-            onValueChange={(value) =>
-              setAnswer((prev) => ({
-                ...prev,
-                [item.id]: value,
-              }))
-            }
-          >
-            {(item.options ?? []).map((option, index) => (
-              <label
-                key={index}
-                className="flex items-center gap-3 rounded-lg border p-3 cursor-pointer hover:bg-accent"
-              >
-                <RadioGroupItem value={option} />
-                <span>{option}</span>
-              </label>
-            ))}
-          </RadioGroup>
+          <QuestionOptions
+            questionId={item.id}
+            options={item.options ?? []}
+          />
         </div>
       ))}
     </div>

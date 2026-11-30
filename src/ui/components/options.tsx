@@ -21,7 +21,7 @@ function RadioGroupItem({
   ...props
 }: RadioPrimitive.Root.Props) {
   return (
-    <RadioPrimitive.Root
+    <RadioPrimitive.Root                   // vòng tròn bên ngoài radio
       className={cn(
         "size-4 shrink-0 rounded-full border border-gray-400",
         "data-[checked]:border-blue-600",
@@ -31,8 +31,8 @@ function RadioGroupItem({
       data-slot="radio-group-item"
       {...props}
     >
-      <RadioPrimitive.Indicator className="flex size-full items-center justify-center">
-        <span className="size-2 rounded-full bg-blue-600" />
+      <RadioPrimitive.Indicator className="flex size-full items-center justify-center">    {/* Thành phần hiển thị khi Radio được chọn. */}
+        <span className="size-2 rounded-full bg-blue-600" />      {/* Chấm tròn nhỏ bên trong Indicator. */}     
       </RadioPrimitive.Indicator>
     </RadioPrimitive.Root>
   );
