@@ -1,6 +1,5 @@
-import MathContent from "../../../ui/components/view-formula"
-import QuestionOptions from "../../../web/components/questions/RadioGroupItem"
-import { useD2 } from "../../../hooks/useD2"
+import MathContent from "../../../ui/components/view-formula";
+import { useD2 } from "../../../hooks/useD2";
 
 function QuestionList() {
   const { data, loading, error } = useD2();
@@ -14,38 +13,23 @@ function QuestionList() {
   }
 
   return (
-    <div>
+    <div className="text-left">
       {data.map((item) => (
-        <div key={item.id}>
-          <h3>{item.subject}</h3>
+        <div key={item.id} className="mb-6 ml-4">
 
-          <p>{item.context}</p>
+          {/* Nội dung câu hỏi */}
+          <MathContent content={item.context ?? ""} />
 
-          <div>
-            <strong>Đáp án:</strong>
-            <MathContent content={item.correct_answer ?? ""} />
-          </div>
+          {/* Phần giải thích */}
+          <MathContent content={item.explanation ?? ""} />
 
-          <div>
-            <strong>Giải thích:</strong>
-            <MathContent content={item.explanation ?? ""} />
-          </div>
-
-          <div>
-            <strong>Công thức:</strong>
-            <MathContent content={item.formula ?? ""} />
-          </div>
-
-          <p>Chủ đề: {item.topic}</p>
-
-          <QuestionOptions
-            questionId={item.id}
-            options={item.options ?? []}
-          />
+          {/* Công thức */}
+          <MathContent content={item.formula ?? ""} />
+          
         </div>
       ))}
     </div>
   );
 }
 
-export default QuestionList;
+export default QuestionList;  
