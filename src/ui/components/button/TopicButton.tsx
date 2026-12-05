@@ -1,31 +1,23 @@
-import { useState } from "react";
-import TopicSelect from "../../../property-seclect/topic-select"
+
+//import TopicSelect from "../../../property-seclect/topic-select";
 import { useD2 } from "../../../hooks/useD2";
 
-function TopicButton() {
-  const { data, loading, error } = useD2();
+interface TopicButtonProps {
+  subject: string;
+}
 
-  const [selectedTopic, setSelectedTopic] = useState("");
+function TopicButton({ subject }: TopicButtonProps) {
+  const { data, loading, error } = useD2();
 
   if (loading) return <p>Đang tải dữ liệu...</p>;
   if (error) return <p>Lỗi: {error}</p>;
 
-  const topics = [...new Set(
-    data.map((item) => item.topic).filter(Boolean)
-  )];
-
-  const filteredData = selectedTopic
-    ? data.filter((item) => item.topic === selectedTopic)
-    : data;
+  const filteredData = data.filter(
+    (item) => item.subject?.toLowerCase() === subject.toLowerCase()
+  );
 
   return (
     <div>
-      <TopicSelect
-        topics={topics}
-        value={selectedTopic}
-        onChange={setSelectedTopic}
-      />
-
       {filteredData.map((item) => (
         <div key={item.id}>
           <h3>{item.subject}</h3>
