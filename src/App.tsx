@@ -1,8 +1,9 @@
 import QuestionList from "./packages/blocks/fields/Common"
-//import TopicButton from "./ui/components/button/TopicButton"
 import MathButton from "./packages/blocks/fields/Math"
 import PhysicButton from "./packages/blocks/fields/Physic"
 import ChemistryButton from "./packages/blocks/fields/Chemistry"
+import BiologyButton from "./packages/blocks/fields/Biology"
+import GeographyButton from "./packages/blocks/fields/Geography"
 
 function App() {
   return (
@@ -12,6 +13,8 @@ function App() {
       <MathButton />
       <PhysicButton />
       <ChemistryButton />
+      <BiologyButton />
+      <GeographyButton />
     </div>
   );
 }
