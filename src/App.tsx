@@ -4,6 +4,8 @@ import PhysicButton from "./packages/blocks/fields/Physic"
 import ChemistryButton from "./packages/blocks/fields/Chemistry"
 import BiologyButton from "./packages/blocks/fields/Biology"
 import GeographyButton from "./packages/blocks/fields/Geography"
+import AnswerSheet from "./Forms"
+import AuthFooter  from "./web/components/auth-screens/footer"
 
 function App() {
   return (
@@ -15,6 +17,8 @@ function App() {
       <ChemistryButton />
       <BiologyButton />
       <GeographyButton />
+      <AnswerSheet />
+      <AuthFooter />
     </div>
   );
 }
